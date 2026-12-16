@@ -166,7 +166,7 @@ $("f").addEventListener("submit", async e=>{
   v.performance = perf.length ? perf.join(", ") : "None";
 
   const btn=$("btn"), banner=$("banner"); banner.style.display="none";
-  if(CONFIG.scriptUrl.startsWith("PASTE")){ banner.textContent="Setup pending: add your Apps Script URL in CONFIG.scriptUrl."; banner.style.display="block"; return }
+  if(CONFIG.scriptUrl.startsWith("https://github.com/Sanjay-Gowda/SindhiCollegeInvitation.git")){ banner.textContent="Setup pending: add your Apps Script URL in CONFIG.scriptUrl."; banner.style.display="block"; return }
   btn.disabled=true; btn.textContent="Registering…";
   try{
     await fetch(CONFIG.scriptUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(v)});
