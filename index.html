@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alumni Meet | Sindhi College, Bengaluru</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1437;--navy2:#141f4d;--gold:#f2b632;--cream:#fff8e7;--ink:#1b2145;--muted:#6b7194;--ok:#1f9d63;--err:#d64545}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#f5f6fb;line-height:1.6}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
+.hero{position:relative;background:radial-gradient(circle at 80% 10%,#2a3a8f 0,transparent 45%),radial-gradient(circle at 10% 90%,#7a4b00 0,transparent 40%),var(--navy);color:#fff;padding:28px 6vw 110px;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:28px 28px;opacity:.35;pointer-events:none}
+nav{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+nav .logo{background:#fff;padding:6px 14px;border-radius:12px}nav img{height:44px;display:block}
+nav a.site{color:#fff;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.4);padding:8px 16px;border-radius:99px}
+.hero-body{position:relative;z-index:1;max-width:860px;margin:70px auto 0;text-align:center}
+.badge{display:inline-block;background:rgba(242,182,50,.15);color:var(--gold);border:1px solid rgba(242,182,50,.5);padding:6px 16px;border-radius:99px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,76px);line-height:1.05;margin:22px 0 16px;font-weight:800}
+h1 span{color:var(--gold);font-style:italic}
+.hero p{font-size:18px;color:#cfd5f5;max-width:620px;margin:0 auto}
+.facts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.fact{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:12px 20px;border-radius:14px;font-size:14px}
+.fact b{display:block;color:var(--gold);font-size:16px}
+.cta{display:inline-block;margin-top:34px;background:var(--gold);color:var(--navy);font-weight:600;text-decoration:none;padding:15px 34px;border-radius:99px;box-shadow:0 10px 30px rgba(242,182,50,.35);transition:.2s}
+.cta:hover{transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;max-width:900px;margin:-56px auto 0;padding:0 5vw;position:relative;z-index:2}
+.stat{background:#fff;border-radius:18px;padding:20px;text-align:center;box-shadow:0 12px 35px rgba(11,20,55,.12)}
+.stat b{font-family:'Playfair Display',serif;font-size:32px;color:var(--navy)}.stat span{display:block;font-size:13px;color:var(--muted)}
+section{max-width:760px;margin:70px auto;padding:0 5vw}
+.head{text-align:center;margin-bottom:28px}.head h2{font-size:clamp(28px,5vw,40px);color:var(--navy)}.head p{color:var(--muted)}
+form{background:#fff;border-radius:24px;padding:clamp(22px,5vw,44px);box-shadow:0 20px 60px rgba(11,20,55,.12);border-top:6px solid var(--gold)}
+.field{margin-bottom:22px}
+label.l,.legend{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+input[type=text],input[type=tel],input[type=email],select{width:100%;padding:14px 16px;border:1.5px solid #dde1f0;border-radius:12px;font:inherit;background:#fafbff;transition:.2s}
+input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(242,182,50,.2);background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.cards{display:grid;gap:12px}
+.opt{position:relative;display:flex;gap:14px;align-items:flex-start;border:1.5px solid #dde1f0;border-radius:14px;padding:16px;cursor:pointer;transition:.2s;background:#fafbff}
+.opt:hover{border-color:var(--gold)}
+.opt input{margin-top:5px;accent-color:var(--navy);width:18px;height:18px}
+.opt:has(input:checked){border-color:var(--navy);background:var(--cream);box-shadow:0 6px 18px rgba(11,20,55,.08)}
+.opt b{display:block}.opt small{color:var(--muted)}
+.err{color:var(--err);font-size:12.5px;margin-top:5px;min-height:0;display:none}
+.field.bad .err{display:block}.field.bad input,.field.bad select{border-color:var(--err)}
+button.submit{width:100%;border:0;background:var(--navy);color:#fff;font:600 16px Inter;padding:16px;border-radius:14px;cursor:pointer;transition:.2s}
+button.submit:hover{background:var(--navy2);transform:translateY(-1px)}button:disabled{opacity:.6;cursor:wait}
+.note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:14px}
+.done{display:none;text-align:center;padding:30px 10px}
+.done .tick{width:78px;height:78px;border-radius:50%;background:var(--ok);color:#fff;font-size:42px;line-height:78px;margin:0 auto 18px}
+.done h3{font-size:30px;color:var(--navy);margin-bottom:8px}
+.banner{display:none;background:#fdecec;color:var(--err);padding:12px 16px;border-radius:12px;margin-bottom:18px;font-size:14px}
+footer{background:var(--navy);color:#b9c0e6;text-align:center;padding:36px 6vw;font-size:14px}
+footer a{color:var(--gold);text-decoration:none}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <nav>
+    <div class="logo"><img src="https://www.sindhicollege.com/img/logo/logo.png" alt="Sindhi College"></div>
+    <a class="site" href="https://www.sindhicollege.com" target="_blank" rel="noopener">sindhicollege.com</a>
+  </nav>
+  <div class="hero-body">
+    <span class="badge">Sindhi College Alumni Association</span>
+    <h1>Come Home.<br><span>Celebrate Together.</span></h1>
+    <p>Two decades of Sindhians, one campus, one unforgettable evening. Register now and reconnect with your batch, teachers and friends.</p>
+    <div class="facts">
+      <div class="fact"><b id="evDate">Date: To be announced</b>Save the date</div>
+      <div class="fact"><b id="evTime">Time: To be announced</b>Starts</div>
+      <div class="fact"><b>Kempapura, Hebbal</b>Bengaluru – 560 024</div>
+    </div>
+    <a class="cta" href="#register">Register Now →</a>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>2002</b><span>Established</span></div>
+  <div class="stat"><b>20+</b><span>Batches Passed Out</span></div>
+  <div class="stat"><b>1300+</b><span>Students Today</span></div>
+  <div class="stat"><b>40+</b><span>Recruiters</span></div>
+</div>
+
+<section id="register">
+  <div class="head"><h2>Alumni Registration</h2><p>Takes less than a minute. Seats are limited.</p></div>
+  <form id="f" novalidate>
+    <div class="banner" id="banner"></div>
+
+    <div class="field"><label class="l" for="year">Year of Passing Out</label>
+      <select id="year" name="year"><option value="">Select your batch</option></select>
+      <div class="err">Please select your passing-out year.</div></div>
+
+    <div class="field"><label class="l" for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="As you'd like it on your name tag" autocomplete="name">
+      <div class="err">Please enter your name.</div></div>
+
+    <div class="row">
+      <div class="field"><label class="l" for="phone">Contact Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="10-digit mobile" inputmode="numeric" maxlength="10" autocomplete="tel">
+        <div class="err">Enter a valid 10-digit mobile number.</div></div>
+      <div class="field"><label class="l" for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+        <div class="err">Enter a valid email address.</div></div>
+    </div>
+
+    <div class="field"><span class="legend">Would you like to perform on stage? <small style="font-weight:400;color:var(--muted)">(optional, pick any)</small></span>
+      <div class="cards" id="perfs"></div></div>
+
+    <button class="submit" id="btn" type="submit">Confirm My Registration</button>
+    <p class="note">Your details are used only for organising the alumni meet.</p>
+  </form>
+
+  <div class="done" id="done" style="background:#fff;border-radius:24px;box-shadow:0 20px 60px rgba(11,20,55,.12)">
+    <div class="tick">✓</div>
+    <h3>You're registered!</h3>
+    <p id="doneMsg" style="color:var(--muted)"></p>
+  </div>
+</section>
+
+<footer>
+  <p><b style="color:#fff">Sindhi College</b> · 33/2B, Kempapura, Hebbal, Bangalore – 560 024</p>
+  <p><a href="tel:+919110661252">+91 9110661252</a> · <a href="tel:+919353966393">+91 9353966393</a> · <a href="mailto:mail@sindhicollege.com">mail@sindhicollege.com</a></p>
+</footer>
+
+<script>
+/* ====== EDIT THESE ====== */
+const CONFIG = {
+  scriptUrl: "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE",
+  eventDate: "",   // e.g. "Sat, 24 Jan 2027"
+  eventTime: "",   // e.g. "4:00 PM onwards"
+  firstBatch: 2005, // first 3-year batch (college started 2002)
+  lastBatch: 2026,
+  performances: [
+    {id:"Performance 1", title:"Performance 1", desc:"Rename me: e.g. Singing / Music"},
+    {id:"Performance 2", title:"Performance 2", desc:"Rename me: e.g. Dance / Skit"}
+  ]
+};
+/* ======================== */
+const $ = id => document.getElementById(id);
+if(CONFIG.eventDate) $("evDate").textContent = CONFIG.eventDate;
+if(CONFIG.eventTime) $("evTime").textContent = CONFIG.eventTime;
+
+for(let y=CONFIG.lastBatch;y>=CONFIG.firstBatch;y--) $("year").add(new Option(`Batch of ${y}`, y));
+$("perfs").innerHTML = CONFIG.performances.map(p =>
+  `<label class="opt"><input type="checkbox" name="perf" value="${p.id}"><span><b>${p.title}</b><small>${p.desc}</small></span></label>`).join("")
+  + `<label class="opt"><input type="checkbox" id="none"><span><b>No, I'll just enjoy the show</b><small>Attending as audience</small></span></label>`;
+
+$("none").addEventListener("change",e=>{ if(e.target.checked) document.querySelectorAll('[name=perf]').forEach(c=>c.checked=false) });
+document.querySelectorAll('[name=perf]').forEach(c=>c.addEventListener("change",()=>{ if(c.checked) $("none").checked=false }));
+$("phone").addEventListener("input",e=>e.target.value=e.target.value.replace(/\D/g,""));
+
+function check(id,ok){ $(id).closest(".field").classList.toggle("bad",!ok); return ok }
+
+$("f").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const v = {
+    year:$("year").value, name:$("name").value.trim(),
+    phone:$("phone").value.trim(), email:$("email").value.trim()
+  };
+  const ok = [check("year",!!v.year), check("name",v.name.length>1),
+    check("phone",/^[6-9]\d{9}$/.test(v.phone)), check("email",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email))];
+  if(ok.includes(false)) return;
+  const perf = [...document.querySelectorAll('[name=perf]:checked')].map(c=>c.value);
+  v.performance = perf.length ? perf.join(", ") : "None";
+
+  const btn=$("btn"), banner=$("banner"); banner.style.display="none";
+  if(CONFIG.scriptUrl.startsWith("PASTE")){ banner.textContent="Setup pending: add your Apps Script URL in CONFIG.scriptUrl."; banner.style.display="block"; return }
+  btn.disabled=true; btn.textContent="Registering…";
+  try{
+    await fetch(CONFIG.scriptUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(v)});
+    $("f").style.display="none"; $("done").style.display="block";
+    $("doneMsg").textContent=`Thank you, ${v.name.split(" ")[0]}! Batch of ${v.year}, we can't wait to see you.`;
+    $("done").scrollIntoView({behavior:"smooth",block:"center"});
+  }catch(err){
+    banner.textContent="Couldn't submit. Check your connection and try again."; banner.style.display="block";
+    btn.disabled=false; btn.textContent="Confirm My Registration";
+  }
+});
+</script>
+</body>
+</html>
